@@ -14,7 +14,7 @@ class ScriptableSystemsContainerNode : public SaveNodeData
 {
 private:
     Red::RawBuffer m_buffer{};
-    Red::PackageHeader m_packageHeader{};
+    Red::Package m_packageHeader{};
     shared::raw::ScriptablePackage::ScriptablePackageExtractor m_packageExtractor{};
 
     tsl::hopscotch_map<Red::CClass*, std::uint32_t> m_systemIndexMap{};

@@ -352,8 +352,8 @@ bool Package::ReadPackage() noexcept
 
     m_cursor.seekTo(m_baseOffset + m_header.m_namePoolDescOffset);
 
-    const auto nameSpan = m_cursor.ReadSpan<Red::PackageHeader::Name>(
-        (m_header.m_namePoolDataOffset - m_header.m_namePoolDescOffset) / sizeof(Red::PackageHeader::Name));
+    const auto nameSpan = m_cursor.ReadSpan<Red::Package::Name>(
+        (m_header.m_namePoolDataOffset - m_header.m_namePoolDescOffset) / sizeof(Red::Package::Name));
 
     m_names.reserve(nameSpan.size());
 
@@ -364,8 +364,8 @@ bool Package::ReadPackage() noexcept
     }
 
     m_cursor.seekTo(m_baseOffset + m_header.m_chunkDescOffset);
-    m_chunkHeaders = m_cursor.ReadSpan<Red::PackageHeader::Chunk>(
-        (m_header.m_chunkDataOffset - m_header.m_chunkDescOffset) / sizeof(Red::PackageHeader::Chunk));
+    m_chunkHeaders = m_cursor.ReadSpan<Red::Package::Chunk>(
+        (m_header.m_chunkDataOffset - m_header.m_chunkDescOffset) / sizeof(Red::Package::Chunk));
 
     // Do not go any further, any reader logic happens on access...
     return true;

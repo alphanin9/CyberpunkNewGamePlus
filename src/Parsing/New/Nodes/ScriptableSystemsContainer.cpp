@@ -30,8 +30,8 @@ bool ScriptableSystemsContainerNode::OnRead(Save::Stream::LoadStream& aStream) n
     ScriptablePackage::ScriptablePackageReader reader(m_buffer);
 
     // Yes, the game does this
-    reader.ReadHeader(m_packageHeader);
-    reader.ReadHeader(m_packageHeader);
+    reader.Load(m_packageHeader);
+    reader.Load(m_packageHeader);
 
     ScriptablePackage::ScriptablePackageExtractor::InitFromHeader(&m_packageExtractor, m_packageHeader);
 

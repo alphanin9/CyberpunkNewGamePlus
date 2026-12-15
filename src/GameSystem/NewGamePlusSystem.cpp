@@ -443,11 +443,12 @@ void mod::NewGamePlusSystem::TickInteriors()
     Vector4 positionAsVec4{coordinates.x.Bits * ConversionConstant, coordinates.y.Bits * ConversionConstant,
                            coordinates.z.Bits * ConversionConstant, 0};
 
-    int result{};
+    // {interior area mask, area count}
+    std::uint32_t result[2]{};
 
     guard.SetEnabled(false);
 
-    m_isExterior = *shared::raw::World::IsInInterior(unk2, &result, coordinates, false) == 0 &&
+    m_isExterior = *shared::raw::World::IsInInterior(unk2, result, &positionAsVec4.X, false) == 0 &&
                    !shared::raw::SafeAreaManager::IsPointInSafeArea(m_safeAreaManager, positionAsVec4);
 }
 

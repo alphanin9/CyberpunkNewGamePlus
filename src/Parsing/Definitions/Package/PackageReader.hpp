@@ -74,7 +74,7 @@ private:
 
     // Names (better to read them in advance of their use, I think)
     std::vector<Red::CName> m_names;
-    std::span<Red::PackageHeader::Chunk> m_chunkHeaders;
+    std::span<Red::Package::Chunk> m_chunkHeaders;
     std::unordered_map<std::size_t, Red::Handle<Red::ISerializable>> m_objects;
 
     Red::CName ReadCNameInternal(FileCursor& aCursor) noexcept;

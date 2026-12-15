@@ -797,11 +797,11 @@ bool ReadSaveFileToBuffer(const Red::CString& aSaveName, std::vector<std::byte>&
 
                 shared::raw::ScriptablePackage::ScriptablePackageReader reader(buffer);
 
-                PackageHeader header{};
+                Package header{};
 
                 // The game does this, don't ask
-                reader.ReadHeader(header);
-                reader.ReadHeader(header);
+                reader.Load(header);
+                reader.Load(header);
 
                 shared::raw::ScriptablePackage::ScriptablePackageExtractor extractor(header);
 
